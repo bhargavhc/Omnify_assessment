@@ -1,78 +1,68 @@
 # Amazon Test Automation with Cypress
 
-This repository contains end-to-end (E2E) test automation scripts for [Amazon India](https://www.amazon.in) using [Cypress](https://www.cypress.io/).
+This project automates employee management scenarios for OrangeHRM using Cypress.
 
 ## Project Structure
 
 ```
-AMAZON_TEST/
-│── cypress/
-│   ├── support/
-│   │   ├── commands.js  # Custom commands for reusable actions
-│   │── integration/
-│   │   ├── navigationTests.cy.js  # Navigation-related test cases
-│   │   ├── cartTests.cy.js  # Tests for adding items to the cart
-│   │── pageObjects/
-│   │   ├── navigationPage.js  # Navigation Page Object
-│── package.json  # Dependencies and Cypress configuration
-│── cypress.config.js  # Cypress settings
-│── README.md  # Project instructions
+cypress.config.js
+package.json
+README.md
+cypress/
+  downloads/
+  e2e/
+    employee.cy.js
+  pages/
+    dashboardPage.js
+    loginPage.js
+    pimPage.js
+  support/
+    commands.js
+    e2e.js
 ```
 
-- **cypress/e2e/**: Contains Cypress test files.
-- **cypress/fixtures/**: Test data and mock responses.
-- **cypress/support/commands.js**: Custom Cypress commands.
-- **cypress/support/pageObjects/**: Page Object Model classes for test abstraction.
-- **cypress/support/e2e.js**: Cypress support file for global configuration.
+## Prerequisites
+
+- Node.js (v14 or above)
+- npm
 
 ## Setup
 
-1. **Install dependencies**
-
+1. Install dependencies:
    ```sh
    npm install
    ```
 
-2. **Open Cypress Test Runner**
-
+2. Run Cypress tests:
    ```sh
    npx cypress open
    ```
-
-   Or run tests in headless mode:
-
+   or
    ```sh
    npx cypress run
    ```
 
-## Test Cases
+## Test Scenario
 
-- **Navigation Tests** ([cypress/e2e/amazonMenuTest.cy.js](cypress/e2e/amazonMenuTest.cy.js)):
-  - Verify visibility of "Hello, sign in"
-  - Redirect to login page
-  - Validate trending links and categories
-  - Add a mobile phone to cart via menu
+- Logs into OrangeHRM demo site.
+- Adds 3-4 employees.
+- Verifies each employee in the Employee List.
+- Logs out after tests.
 
-- **Sign-In Tests** ([cypress/e2e/signInTest.cy.js](cypress/e2e/signInTest.cy.js)):
-  - Input field and button visibility
-  - Valid/invalid email and mobile number scenarios
-  - Error message verifications
+## File Overview
 
-## Custom Commands
+- [`cypress/e2e/employee.cy.js`](cypress/e2e/employee.cy.js): Main test file.
+- [`cypress/pages/loginPage.js`](cypress/pages/loginPage.js): Login page object.
+- [`cypress/pages/dashboardPage.js`](cypress/pages/dashboardPage.js): Dashboard page object.
+- [`cypress/pages/pimPage.js`](cypress/pages/pimPage.js): PIM page object.
+- [`cypress/support/e2e.js`](cypress/support/e2e.js): Cypress support file.
 
-Defined in [cypress/support/commands.js](cypress/support/commands.js):
+## Customization
 
-- `cy.signIn(emailOrMobile)`
-- `cy.openNavigationMenu()`
-- `cy.verifyErrorMessage(expectedMessage)`
-- `cy.addItemToCart(itemSelector)`
+- Update employee data in [`employee.cy.js`](cypress/e2e/employee.cy.js) as needed.
+- Change base URL in [`cypress.config.js`](cypress.config.js) for different environments.
 
-## Page Objects
+## License
 
-- [`NavigationPage`](cypress/support/pageObjects/navigationPage.js): Navigation menu interactions.
-- [`SignInPage`](cypress/support/pageObjects/signInPage.js): Sign-in page interactions.
-
-## Configuration
-
-- Base URL is set to `https://www.amazon.in` in [cypress.config.js](cypress.config.js).
+ISC
 
