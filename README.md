@@ -1,5 +1,3 @@
-# Amazon Test Automation with Cypress
-
 This project automates employee management scenarios for OrangeHRM using Cypress.
 
 ## Project Structure
